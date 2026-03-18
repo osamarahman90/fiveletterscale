@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Letter · Scaling to ₹6L/month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f0e0d;
+  --paper: #f5f0e8;
+  --paper-dark: #ece6d8;
+  --accent: #c8412a;
+  --accent-light: rgba(200, 65, 42, 0.08);
+  --gold: #c49a3c;
+  --gold-light: rgba(196, 154, 60, 0.1);
+  --muted: #7a7269;
+  --border: #d5cfc4;
+  --green: #2a6b3c;
+  --green-light: rgba(42, 107, 60, 0.08);
+  --card: #ffffff;
+  --nav-h: 64px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  transition: box-shadow 0.3s;
+}
+
+nav.scrolled {
+  box-shadow: 0 4px 24px rgba(15,14,13,0.08);
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo em { color: var(--accent); font-style: italic; }
+
+.nav-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  text-decoration: none;
+}
+
+.nav-link:hover { color: var(--ink); background: var(--paper-dark); }
+.nav-link.active { color: var(--ink); background: var(--ink); color: var(--paper); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 40px calc(80px + var(--nav-h));
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(196,154,60,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 70%, rgba(200,65,42,0.04) 0%, transparent 70%);
+}
+
+/* Ruled-paper lines */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    rgba(213,207,196,0.35) 39px,
+    rgba(213,207,196,0.35) 40px
+  );
+}
+
+.hero-eyebrow {
+  position: relative;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  position: relative;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 9vw, 108px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.hero-title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-title .target {
+  color: var(--green);
+}
+
+.hero-sub {
+  position: relative;
+  max-width: 540px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.hero-cta-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.cta-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hero-stats {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-stat .val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.hero-stat .val.red { color: var(--accent); }
+.hero-stat .val.grn { color: var(--green); }
+
+.hero-stat .lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hero-scroll span {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--border), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ─── SECTION WRAPPER ─── */
+.section {
+  padding: 80px 40px;
+  border-top: 1.5px solid var(--border);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.section-title em { color: var(--accent); font-style: italic; }
+
+/* ─── OVERVIEW CARDS ─── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.kpi-card {
+  padding: 28px 24px;
+  border-right: 1.5px solid var(--border);
+  background: var(--card);
+  transition: background 0.2s;
+}
+
+.kpi-card:last-child { border-right: none; }
+.kpi-card:hover { background: var(--paper); }
+
+.kpi-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.kpi-value {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.kpi-value.red { color: var(--accent); }
+.kpi-value.grn { color: var(--green); }
+
+.kpi-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Pullquote */
+.pullquote {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 48px;
+  border-radius: 4px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pullquote::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 32px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 180px;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pullquote p {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  line-height: 1.5;
+  position: relative;
+}
+
+.pullquote p em { color: var(--gold); font-style: italic; }
+
+/* Phase cards */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.phase-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--accent);
+  padding: 28px;
+  border-radius: 4px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.phase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(15,14,13,0.08);
+}
+
+.phase-card.gold { border-top-color: var(--gold); }
+.phase-card.green { border-top-color: var(--green); }
+
+.phase-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.phase-card.gold .phase-tag { color: var(--gold); }
+.phase-card.green .phase-tag { color: var(--green); }
+
+.phase-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.phase-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.act-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.act-list li {
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.act-list li::before {
+  content: '→';
+  color: var(--accent);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.phase-card.gold .act-list li::before { color: var(--gold); }
+.phase-card.green .act-list li::before { color: var(--green); }
+
+/* ─── PIPELINE SECTION ─── */
+.math-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.math-block {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 32px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+}
+
+.math-block.alt { background: var(--green); }
+
+.math-block-title {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.math-block.alt .math-block-title { color: rgba(255,255,255,0.6); }
+
+.math-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  gap: 12px;
+}
+
+.math-row:last-child { border-bottom: none; }
+.math-row .num { color: var(--gold); font-weight: 500; white-space: nowrap; }
+.math-block.alt .math-row .num { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+.math-total {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.3) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+
+.pricing-table {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pricing-header {
+  background: var(--paper-dark);
+  padding: 14px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pricing-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: background 0.15s;
+}
+
+.pricing-row:last-child { border-bottom: none; }
+.pricing-row:hover { background: var(--paper); }
+
+.pricing-name { font-size: 14px; font-weight: 500; }
+.pricing-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.pricing-floor {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.pricing-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pricing-val.grn { color: var(--green); }
+.pricing-val.gld { color: var(--gold); }
+
+/* ─── SECTORS ─── */
+.sector-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.sector-sidebar {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.sector-sidebar-head {
+  padding: 20px 20px 12px;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--paper-dark);
+}
+
+.sector-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+}
+
+.sector-btn:last-child { border-bottom: none; }
+
+.sector-btn:hover { background: var(--paper); }
+
+.sector-btn.active { background: var(--ink); }
+
+.sector-btn.active .sb-name,
+.sector-btn.active .sb-pct { color: var(--paper); }
+
+.sb-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.sb-sub {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.sector-btn.active .sb-sub { color: rgba(245,240,232,0.5); }
+
+.sb-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sb-pct.gld { color: var(--gold); }
+.sb-pct.grn { color: var(--green); }
+
+.sector-content { display: none; }
+.sector-content.active { display: block; animation: fadeUp 0.3s ease; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.sector-content-head {
+  margin-bottom: 28px;
+}
+
+.sector-content-head .s-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.sector-content-head h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.sector-pitch {
+  background: var(--paper-dark);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 0 4px 4px 0;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.sector-pitch.gld { border-left-color: var(--gold); }
+.sector-pitch.grn { border-left-color: var(--green); }
+
+.tactic-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tactic-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+
+.tactic-list li:hover { border-color: var(--ink); }
+
+.tactic-list li::before {
+  content: '→';
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── CHECKLIST ─── */
+.week-block { margin-bottom: 28px; }
+
+.week-header {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 0 8px;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.week-progress {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  width: 80px;
+}
+
+.week-progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+}
+
+.check-item:hover { background: rgba(0,0,0,0.03); border-color: var(--border); }
+.check-item.done { opacity: 0.45; }
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s;
+}
+
+.check-item.done .checkbox {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.check-item.done .checkbox::after {
+  content: '✓';
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+
+.check-text {
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.check-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.check-priority {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.check-priority.high { background: #fde8e5; color: var(--accent); }
+.check-priority.med { background: #fef3d7; color: #9a6f00; }
+.check-priority.low { background: #e6f3eb; color: var(--green); }
+
+/* ─── TRACKER ─── */
+.tracker-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.tracker-main {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+}
+
+.tracker-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tracker-block {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  flex: 1;
+}
+
+.tracker-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.tracker-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.counter-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.counter-btn {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--border);
+  background: white;
+  border-radius: 3px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.counter-btn:hover { border-color: var(--ink); background: var(--ink); color: white; }
+
+.counter-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 64px;
+  line-height: 1;
+  min-width: 80px;
+  text-align: center;
+}
+
+.counter-label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.counter-status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.status-danger { background: #fde8e5; color: var(--accent); }
+.status-warn { background: #fef3d7; color: #9a6f00; }
+.status-good { background: #e6f3eb; color: var(--green); }
+
+.weekly-mins {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  padding: 28px;
+  font-family: 'DM Mono', monospace;
+}
+
+.weekly-mins .wm-title {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.wm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px;
+  gap: 12px;
+}
+
+.wm-row:last-child { border-bottom: none; }
+.wm-row .wm-num { color: var(--gold); }
+
+.wm-total {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.25) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 40px;
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 0 20px calc(60px + var(--nav-h)); }
+  .section { padding: 60px 20px; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .kpi-card { border-bottom: 1.5px solid var(--border); }
+  .phase-grid { grid-template-columns: 1fr; }
+  .math-display { grid-template-columns: 1fr; }
+  .sector-layout { grid-template-columns: 1fr; }
+  .sector-sidebar { position: static; }
+  .tracker-layout { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.hero-eyebrow { animation: fadeIn 0.6s ease 0.1s both; }
+.hero-title { animation: fadeIn 0.7s ease 0.2s both; }
+.hero-sub { animation: fadeIn 0.7s ease 0.35s both; }
+.hero-cta-row { animation: fadeIn 0.7s ease 0.45s both; }
+.hero-stats { animation: fadeIn 0.7s ease 0.55s both; }
+
+/* Qualify rule */
+.qualify-row {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.qualify-col { padding: 24px; }
+.qualify-col.no { background: rgba(200,65,42,0.03); }
+.qualify-divider { background: var(--border); }
+
+.qualify-col h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.qualify-col.yes h4 { color: var(--green); }
+.qualify-col.no h4 { color: var(--accent); }
+
+.q-item {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.q-item:last-child { border-bottom: none; }
+
+.q-item .icon { flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+
+/* Overscroll to reveal mobile nav fallback */
+.mobile-tabs {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--paper);
+  border-top: 1.5px solid var(--border);
+  padding: 8px 16px 12px;
+  z-index: 99;
+  overflow-x: auto;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+  .mobile-tabs { display: flex; }
+}
+
+.mob-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.mob-tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <em>Five Letter</em>
+    <span class="nav-badge">Delhi NCR · April 2026</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="#overview">Overview</a>
+    <a class="nav-link" href="#pipeline">Pipeline Math</a>
+    <a class="nav-link" href="#sectors">3 Sectors</a>
+    <a class="nav-link" href="#actions">Weekly Actions</a>
+    <a class="nav-link" href="#tracker">Tracker</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Growth Strategy · April 2026</div>
+  <h1 class="hero-title">Scaling<br><em>Five Letter</em><br>to <span class="target">₹6L</span> / month</h1>
+  <p class="hero-sub">A focused plan for the next 4 months — built around pipeline math, not hope. The gap between ₹75K and ₹6L isn't a creativity problem. It's a volume and positioning problem.</p>
+  <div class="hero-cta-row">
+    <a class="cta-btn" href="#overview">Start Reading →</a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val red">~₹75K</div>
+        <div class="lbl">Current / month</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val grn">₹6L</div>
+        <div class="lbl">Target / month</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">9.3×</div>
+        <div class="lbl">Gap to close</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">16 wks</div>
+        <div class="lbl">Runway to July</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">The <em>Gap</em> & the Plan</h2>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Current Monthly Revenue</div>
+      <div class="kpi-value red">~₹75K</div>
+      <div class="kpi-desc">Avg of ₹50K–₹1L range. Project-to-project. No retainers.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Target Monthly Revenue</div>
+      <div class="kpi-value grn">₹6L</div>
+      <div class="kpi-desc">By July 2026. Achievable with right volume + positioning.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Personal Income at Target</div>
+      <div class="kpi-value">₹2L</div>
+      <div class="kpi-desc">After costs and taxes (~40% margin assumption).</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Multiplier Needed</div>
+      <div class="kpi-value red">9.3×</div>
+      <div class="kpi-desc">In approximately 16 weeks. Hard but achievable.</div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>The gap between ₹75K and ₹6L isn't a creativity problem. It's a <em>volume + positioning</em> problem. You need more qualified conversations, better packaging, and one retainer locked before July.</p>
+  </div>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-tag">Month 1–2 · Now</div>
+      <h3>Build the Pipeline</h3>
+      <p>Nothing else matters until you have 10+ qualified conversations happening per week. This is the only number that predicts revenue 60–90 days out.</p>
+      <ul class="act-list">
+        <li>Activate warm agency contacts this week</li>
+        <li>DM your founder/marketing head — today</li>
+        <li>Post 2×/week on LinkedIn: results, process, POV</li>
+        <li>Cold outreach: 5 SaaS founders/week via LinkedIn</li>
+      </ul>
+    </div>
+    <div class="phase-card gold">
+      <div class="phase-tag">Month 2–3 · Lock In</div>
+      <h3>Package & Price Up</h3>
+      <p>Project-to-project work is what's keeping you small. You need at least one retainer locked by July — that's the stability that lets you say no to small work.</p>
+      <ul class="act-list">
+        <li>Create a "Brand Story Sprint" at ₹2–3L fixed</li>
+        <li>Build a retainer tier: ₹1.5–2L/month for 2 films</li>
+        <li>Add an AI-powered rapid turnaround offer</li>
+        <li>Stop quoting below ₹1L for any project</li>
+      </ul>
+    </div>
+    <div class="phase-card green">
+      <div class="phase-tag">Month 3–4 · Compound</div>
+      <h3>Reputation & Referrals</h3>
+      <p>One strong client, done well and documented publicly, is worth 10 cold outreach campaigns. Make your work visible and let it work for you.</p>
+      <ul class="act-list">
+        <li>Publish 1 case study per project delivered</li>
+        <li>Ask every happy client for 2 warm intros</li>
+        <li>Target festive season retainers from July onward</li>
+        <li>Position Five Letter in 1 specific niche publicly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE MATH -->
+<section class="section" id="pipeline">
+  <div class="section-header">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">The <em>Math</em> to ₹7L</h2>
+  </div>
+
+  <div class="math-display">
+    <div class="math-block">
+      <div class="math-block-title">Volume-Led Path</div>
+      <div class="math-row"><span>10 conversations/week</span><span class="num">×4 weeks = 40/month</span></div>
+      <div class="math-row"><span>Close rate (realistic)</span><span class="num">~15–20%</span></div>
+      <div class="math-row"><span>Deals closed per month</span><span class="num">6–8 projects</span></div>
+      <div class="math-row"><span>Avg project value (target)</span><span class="num">₹1–1.5L</span></div>
+      <div class="math-row math-total"><span>Monthly Revenue</span><span class="num">₹5L–₹10L ✓</span></div>
+    </div>
+    <div class="math-block alt">
+      <div class="math-block-title">Retainer-Led Path (Preferred)</div>
+      <div class="math-row"><span>2 retainer clients @ ₹2L/month</span><span class="num">₹4L</span></div>
+      <div class="math-row"><span>3 project clients @ ₹1L each</span><span class="num">₹3L</span></div>
+      <div class="math-row math-total"><span>Total Monthly</span><span class="num">₹6L ✓</span></div>
+    </div>
+  </div>
+
+  <div class="pricing-table">
+    <div class="pricing-header">
+      <span>Service</span>
+      <span>Floor</span>
+      <span>Price Range</span>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="pricing-name">Brand Story Film (1–2 min)</div>
+        <div class="pricing-sub">Concept → shoot → edit → delivery</div>
+      </div>
+      <div class="pricing-floor">₹75K</div>
+      <div class="pricing-val">₹1.5L+</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="pricing-name">Campaign Film Series (3–5 films)</div>
+        <div class="pricing-sub">SaaS or D2C product campaigns</div>
+      </div>
+      <div class="pricing-floor">₹2L</div>
+      <div class="pricing-val">₹4–6L</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="pricing-name">Monthly Retainer</div>
+        <div class="pricing-sub">2 films/month, strategy included</div>
+      </div>
+      <div class="pricing-floor">₹1L</div>
+      <div class="pricing-val grn">₹1.5–2L</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="pricing-name">AI-Powered Sprint Offer</div>
+        <div class="pricing-sub">Script-to-delivered film, 10 days</div>
+      </div>
+      <div class="pricing-floor">₹50K</div>
+      <div class="pricing-val gld">₹75K–1L</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SECTORS -->
+<section class="section" id="sectors">
+  <div class="section-header">
+    <span class="section-num">03 —</span>
+    <h2 class="section-title">3 Sector <em>Strategy</em></h2>
+  </div>
+
+  <div class="sector-layout">
+    <div class="sector-sidebar">
+      <div class="sector-sidebar-head">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Sector Allocation</div>
+        <div style="font-size:12px;color:var(--muted);font-style:italic">50/30/20 split. Don't change until one clearly outperforms.</div>
+      </div>
+      <button class="sector-btn active" onclick="showSector('saas', this)">
+        <div>
+          <div class="sb-name">B2B SaaS / Tech Startups</div>
+          <div class="sb-sub">Primary revenue engine</div>
+        </div>
+        <div class="sb-pct">50%</div>
+      </button>
+      <button class="sector-btn" onclick="showSector('realestate', this)">
+        <div>
+          <div class="sb-name">Premium Real Estate (NCR)</div>
+          <div class="sb-sub">Secondary engine</div>
+        </div>
+        <div class="sb-pct gld">30%</div>
+      </button>
+      <button class="sector-btn" onclick="showSector('d2c', this)">
+        <div>
+          <div class="sb-name">Health & Wellness / D2C</div>
+          <div class="sb-sub">Controlled experiment — 90 days</div>
+        </div>
+        <div class="sb-pct grn">20%</div>
+      </button>
+    </div>
+
+    <div>
+      <!-- SaaS -->
+      <div class="sector-content active" id="sector-saas">
+        <div class="sector-content-head">
+          <div class="s-tag">SaaS / Tech · 50% Effort</div>
+          <h2>B2B SaaS Startups</h2>
+        </div>
+        <div class="sector-pitch">
+          "You have a product that works. Now build the story that makes people believe it."
+        </div>
+        <ul class="tactic-list">
+          <li>Target Series A–B funded startups in Delhi/Bengaluru actively hiring marketing</li>
+          <li>Find them via LinkedIn + YourStory + Tracxn funding news — personalise every DM</li>
+          <li>Offer a "Founder Story Film" as entry point — low risk, high trust-builder</li>
+          <li>Upsell to campaign series or retainer after first delivery</li>
+          <li>Founders who need trust, not just attention — that's your differentiator here</li>
+        </ul>
+      </div>
+      <!-- Real Estate -->
+      <div class="sector-content" id="sector-realestate">
+        <div class="sector-content-head">
+          <div class="s-tag" style="color:var(--gold)">Real Estate · 30% Effort</div>
+          <h2>Premium NCR Real Estate</h2>
+        </div>
+        <div class="sector-pitch gld">
+          "Buyers don't buy square footage. They buy a life. Let's film that."
+        </div>
+        <ul class="tactic-list">
+          <li>Target premium developers in Gurgaon, Noida — not housing, luxury</li>
+          <li>High ticket sizes but longer sales cycles — start conversations now, close later</li>
+          <li>Walk project sites, offer a free concept treatment to crack the door open</li>
+          <li>Agency contacts are your fastest path in here — use every connection</li>
+          <li>Developers who need to sell aspiration, not just property, are your ideal clients</li>
+        </ul>
+      </div>
+      <!-- D2C -->
+      <div class="sector-content" id="sector-d2c">
+        <div class="sector-content-head">
+          <div class="s-tag" style="color:var(--green)">D2C Health · 20% Effort</div>
+          <h2>Health & Wellness / D2C</h2>
+        </div>
+        <div class="sector-pitch grn">
+          "Performance ads get clicks. Brand films get loyalty."
+        </div>
+        <ul class="tactic-list">
+          <li>Focus on brands that sell trust, not just product — supplements, wellness, mental health</li>
+          <li>LinkedIn + cold DM is your tool — marketing founders are very active here</li>
+          <li>Leverage AI offer: fast, affordable brand films to get foot in the door</li>
+          <li>Set a 90-day kill switch: if no ₹1L+ deal closes, reallocate effort to SaaS</li>
+          <li>Be honest when reviewing this sector — emotion doesn't override the math</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="section" id="actions">
+  <div class="section-header">
+    <span class="section-num">04 —</span>
+    <h2 class="section-title">Weekly <em>Actions</em></h2>
+  </div>
+
+  <div class="pullquote" style="margin-bottom:32px">
+    <p>Sales won't come naturally to you. That's not a flaw — it's a fact to work around. Build <em>systems that force outreach</em>, not willpower.</p>
+  </div>
+
+  <div id="checklist-container"></div>
+</section>
+
+<!-- TRACKER -->
+<section class="section" id="tracker">
+  <div class="section-header">
+    <span class="section-num">05 —</span>
+    <h2 class="section-title">Conversation <em>Tracker</em></h2>
+  </div>
+
+  <div class="tracker-layout">
+    <div class="tracker-main">
+      <div class="tracker-lbl">This Week's Conversation Count</div>
+      <div class="tracker-hint">The only metric that matters this week. Below 10 = everything else is noise.</div>
+
+      <div class="counter-row">
+        <button class="counter-btn" onclick="changeCount(-1)">−</button>
+        <div class="counter-num" id="conv-count">0</div>
+        <button class="counter-btn" onclick="changeCount(1)">+</button>
+        <div class="counter-label">new qualified<br>conversations<br>this week</div>
+      </div>
+
+      <div id="counter-status" class="counter-status status-danger">
+        Below target. You need 10–12 new conversations this week to hit the revenue math.
+      </div>
+    </div>
+
+    <div class="tracker-sub">
+      <div class="weekly-mins">
+        <div class="wm-title">Weekly Minimum — Non-Negotiable</div>
+        <div class="wm-row"><span>LinkedIn outreach (cold)</span><span class="wm-num">5 DMs</span></div>
+        <div class="wm-row"><span>Warm network activation</span><span class="wm-num">2 calls</span></div>
+        <div class="wm-row"><span>Agency follow-ups</span><span class="wm-num">2 touchpoints</span></div>
+        <div class="wm-row"><span>LinkedIn content posts</span><span class="wm-num">2 posts</span></div>
+        <div class="wm-row wm-total"><span>Total minimum pipeline actions</span><span class="wm-num">11 actions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qualify-row">
+    <div class="qualify-col yes">
+      <h4>✓ Counts as a qualified conversation</h4>
+      <div class="q-item"><span class="icon">→</span><span>A founder, CMO, or marketing head who responded to your outreach</span></div>
+      <div class="q-item"><span class="icon">→</span><span>An agency contact discussing a brief with you</span></div>
+      <div class="q-item"><span class="icon">→</span><span>A warm intro that led to a first call</span></div>
+      <div class="q-item"><span class="icon">→</span><span>A discovery call booked (even if not yet held)</span></div>
+    </div>
+    <div class="qualify-divider"></div>
+    <div class="qualify-col no">
+      <h4>✗ Does not count</h4>
+      <div class="q-item"><span class="icon">→</span><span>Likes on your LinkedIn posts</span></div>
+      <div class="q-item"><span class="icon">→</span><span>Messages sent with no reply yet</span></div>
+      <div class="q-item"><span class="icon">→</span><span>People "interested in principle" with no next step</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Five Letter · Delhi NCR · April 2026</span>
+  <span>Built around pipeline math, not hope.</span>
+</footer>
+
+<!-- MOBILE NAV -->
+<div class="mobile-tabs">
+  <button class="mob-tab active" onclick="scrollToSection('overview', this)">Overview</button>
+  <button class="mob-tab" onclick="scrollToSection('pipeline', this)">Pipeline</button>
+  <button class="mob-tab" onclick="scrollToSection('sectors', this)">Sectors</button>
+  <button class="mob-tab" onclick="scrollToSection('actions', this)">Actions</button>
+  <button class="mob-tab" onclick="scrollToSection('tracker', this)">Tracker</button>
+</div>
+
+<script>
+// ─── NAV SCROLL EFFECT ───
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── ACTIVE NAV LINKS ───
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link');
+const mobTabs = document.querySelectorAll('.mob-tab');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.35 });
+
+sections.forEach(s => observer.observe(s));
+
+// ─── SCROLL REVEAL ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+sections.forEach(s => revealObserver.observe(s));
+
+// ─── MOBILE SCROLL ───
+function scrollToSection(id, btn) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  mobTabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── SECTOR TABS ───
+function showSector(id, btn) {
+  document.querySelectorAll('.sector-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.sector-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sector-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── CHECKLIST ───
+const weeks = [
+  {
+    label: "Week 1–2 · Immediate",
+    items: [
+      { text: "Message warm agency contact #1", meta: "Ask for a brief, a referral, or a coffee call", priority: "high" },
+      { text: "Message warm agency contact #2", meta: "Same goal — don't overthink the copy", priority: "high" },
+      { text: "DM the founder/marketing head in your network", meta: "You said you haven't fully activated them. Do it today.", priority: "high" },
+      { text: "Send 5 cold LinkedIn DMs to SaaS founders", meta: "Personalised 3-line message, no pitch deck attachment", priority: "high" },
+      { text: "Post a results-led LinkedIn piece", meta: "Client outcome or behind-the-scenes process", priority: "med" },
+      { text: "Build your 'Brand Story Sprint' offer doc", meta: "One page. Fixed scope. Fixed price. ₹2–3L.", priority: "med" },
+    ]
+  },
+  {
+    label: "Week 3–4 · Build Momentum",
+    items: [
+      { text: "Book 2 discovery calls from week 1–2 outreach", meta: "If no replies — revisit your message, not your effort", priority: "high" },
+      { text: "Send 5 more SaaS cold DMs", meta: "Use funding news to personalise (YourStory, Inc42)", priority: "high" },
+      { text: "Identify 3 premium real estate developers to target", meta: "Gurgaon / Noida luxury projects — find the marketing head", priority: "med" },
+      { text: "Post second LinkedIn piece this week", meta: "POV on brand storytelling vs. performance ads", priority: "med" },
+      { text: "Follow up on any warm leads from week 1", meta: "One follow-up is professional. Two is persistent. Three is too much.", priority: "med" },
+      { text: "Set your pricing floor — ₹1L minimum per project", meta: "Decline anything below this. Non-negotiable.", priority: "high" },
+    ]
+  },
+  {
+    label: "Month 2 · Lock First Retainer",
+    items: [
+      { text: "Propose a retainer to your best active client", meta: "2 films/month, ₹1.5–2L. Make it easy to say yes.", priority: "high" },
+      { text: "Publish your first case study", meta: "Before/after. Problem → approach → result. 300 words + stills.", priority: "med" },
+      { text: "Build AI sprint offer — script-to-film in 10 days", meta: "Package AI-assisted workflow as a fast, affordable entry offer", priority: "med" },
+      { text: "Ask first happy client for 2 warm intros", meta: "'Know anyone who might benefit from what I did for you?'", priority: "high" },
+      { text: "Review sector split — is D2C generating leads?", meta: "If not, shift effort to SaaS. Be honest.", priority: "low" },
+      { text: "Start targeting festive season clients for Aug–Nov", meta: "Brands plan campaigns 3–4 months out — start July", priority: "low" },
+    ]
+  }
+];
+
+const checkedState = {};
+
+function renderChecklist() {
+  const container = document.getElementById('checklist-container');
+  container.innerHTML = '';
+  weeks.forEach((week, wi) => {
+    const block = document.createElement('div');
+    block.className = 'week-block';
+    const done = week.items.filter((_, ii) => checkedState[`${wi}-${ii}`]).length;
+    const pct = Math.round((done / week.items.length) * 100);
+
+    block.innerHTML = `
+      <div class="week-header">
+        <span>${week.label}</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:10px">${done}/${week.items.length}</span>
+          <div class="week-progress"><div class="week-progress-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+    `;
+
+    week.items.forEach((item, ii) => {
+      const key = `${wi}-${ii}`;
+      const el = document.createElement('div');
+      el.className = 'check-item' + (checkedState[key] ? ' done' : '');
+      el.innerHTML = `
+        <div class="checkbox"></div>
+        <div class="check-text">
+          ${item.text}
+          <div class="check-meta">${item.meta}</div>
+        </div>
+        <div class="check-priority ${item.priority}">${item.priority}</div>
+      `;
+      el.onclick = () => {
+        checkedState[key] = !checkedState[key];
+        renderChecklist();
+      };
+      block.appendChild(el);
+    });
+
+    container.appendChild(block);
+  });
+}
+
+renderChecklist();
+
+// ─── CONVERSATION COUNTER ───
+let convCount = 0;
+function changeCount(delta) {
+  convCount = Math.max(0, convCount + delta);
+  document.getElementById('conv-count').textContent = convCount;
+  const statusEl = document.getElementById('counter-status');
+  if (convCount < 5) {
+    statusEl.className = 'counter-status status-danger';
+    statusEl.textContent = 'Below target. You need 10–12 new conversations this week to hit the revenue math.';
+  } else if (convCount < 10) {
+    statusEl.className = 'counter-status status-warn';
+    statusEl.textContent = `Getting there. ${10 - convCount} more to reach minimum target. Keep pushing.`;
+  } else {
+    statusEl.className = 'counter-status status-good';
+    statusEl.textContent = `On track. ${convCount} conversations this week. This is what ₹6L looks like in motion.`;
+  }
+}
+</script>
+</body>
+</html>
